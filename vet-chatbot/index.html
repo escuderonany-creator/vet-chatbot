@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vet Chatbot 🐾</title>
+</head>
+
+<body>
+
+  <h1>Vet Clinic Chatbot 🐶🐱</h1>
+
+  <input type="text" id="userInput" placeholder="Type: dog or cat">
+  <button onclick="handleInput()">Send</button>
+
+  <p id="response"></p>
+
+  <script>
+    const state = {
+      monday: {
+        minutes: 0,
+        dogs: 0
+      }
+    };
+
+    function checkAvailability(day, animalType) {
+      let timeNeeded = animalType === "dog" ? 30 : 15;
+
+      if (state[day].minutes + timeNeeded > 240) {
+        return "Not available: no time left ⛔";
+      }
+
+      if (animalType === "dog" && state[day].dogs >= 2) {
+        return "Not available: max dogs reached 🐶⛔";
+      }
+
+      return "Available ✅";
+    }
+
+    function book(day, animalType) {
+      let result = checkAvailability(day, animalType);
+
+      if (result.includes("Not")) return result;
+
+      let timeNeeded = animalType === "dog" ? 30 : 15;
+
+      state[day].minutes += timeNeeded;
+
+      if (animalType === "dog") {
+        state[day].dogs += 1;
+      }
+
+      return `Booked for ${day} 🐾`;
+    }
+
+    function handleInput() {
+      let input = document.getElementById("userInput").value.toLowerCase();
+
+      let response = "";
+
+      if (input.includes("dog")) {
+        response = book("monday", "dog");
+      } else if (input.includes("cat")) {
+        response = book("monday", "cat");
+      } else {
+        response = "Please type 'dog' or 'cat'";
+      }
+
+      document.getElementById("response").innerText = response;
+    }
+  </script>
+
+</body>
+</html>
